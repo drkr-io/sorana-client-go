@@ -1,0 +1,5 @@
+# Binary from `go build ./examples/echo`.
+/echo
+# Go module and build caches used by CI.
+/.go/
+/.cache/

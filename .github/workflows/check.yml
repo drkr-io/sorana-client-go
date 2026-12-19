@@ -1,0 +1,33 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      # go.mod replaces drkr.io/sorana/api with ../sorana/api, and the
+      # integration tests build the daemon from ../sorana: check out the
+      # engine next to this repository.
+      - uses: actions/checkout@v6
+        with:
+          path: sorana-client-go
+      - uses: actions/checkout@v6
+        with:
+          repository: drkr-io/sorana
+          path: sorana
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: sorana-client-go/go.mod
+          cache-dependency-path: |
+            sorana-client-go/go.sum
+            sorana/go.sum
+      - name: scripts/check.sh
+        working-directory: sorana-client-go
+        run: scripts/check.sh
