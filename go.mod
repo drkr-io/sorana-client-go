@@ -15,6 +15,5 @@ require (
 	google.golang.org/genproto/googleapis/rpc v0.0.0-20260921155816-b14227669459 // indirect
 )
 
-// The drkr.io vanity import paths are not served yet: build against a
-// checkout of the engine repository next to this one. See README.md.
+// Until the API module is tagged, use a sibling engine checkout. See README.md.
 replace drkr.io/sorana/api => ../sorana/api
