@@ -15,14 +15,14 @@ jobs:
       # go.mod replaces drkr.io/sorana/api with ../sorana/api, and the
       # integration tests build the daemon from ../sorana: check out the
       # engine next to this repository.
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           path: sorana-client-go
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           repository: drkr-io/sorana
           path: sorana
-      - uses: actions/setup-go@v6
+      - uses: actions/setup-go@v7
         with:
           go-version-file: sorana-client-go/go.mod
           cache-dependency-path: |
